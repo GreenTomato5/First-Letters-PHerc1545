@@ -6,10 +6,12 @@ README images (not part of the submission):
   images/papyrus_render_small.jpg 2400 px wide copy
   images/reading_line_papyrus.png    the line ] πάθη ψυχῆϲ̣ ..ρ[ of the later surface (reading/), same styling
   images/reading_line_ink.png        the same line, ink map only, black on white
+  images/later_surface_papyrus.jpg  the whole later surface, same styling (needs --later-ink / --later-ct)
 Inputs: ../submission/ (ink map), RENDER36 (render of the submitted mesh), ../reading/line_ink.tif and line_ct.tif."""
 import argparse, os, numpy as np, tifffile, zarr, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-ap = argparse.ArgumentParser(); ap.add_argument('--render', required=True); ap.add_argument('--out', default=os.path.join(ROOT, 'images')); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--render', required=True); ap.add_argument('--out', default=os.path.join(ROOT, 'images'))
+ap.add_argument('--later-ink', default=None, help='final prediction of the later surface on its mesh grid (float 0-1)'); ap.add_argument('--later-ct', default=None, help='CT max of render layers 8-18 of the later surface (uint8, same grid)'); a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 DARK, LIGHT, INK = np.array([52, 36, 22], np.float32), np.array([228, 205, 160], np.float32), np.array([24, 17, 12], np.float32)   # RGB
 
@@ -51,3 +53,13 @@ save_rgba(os.path.join(a.out, 'reading_line_papyrus.png'), papyrus(ctl, F * 0.95
 ink = ((1 - np.clip(F, 0, 1)) * 255).astype(np.uint8); ink[~v] = 255
 cv2.imwrite(os.path.join(a.out, 'reading_line_ink.png'), ink)
 print('reading line', F.shape, flush=True)
+
+# 3. the whole later surface (optional: its full-size ink and CT are not in this repository)
+if a.later_ink and a.later_ct:
+    F = tifffile.imread(a.later_ink).astype(np.float32); ctl = tifffile.imread(a.later_ct)
+    v = ctl > 0; P = papyrus(rot(ctl), rot(np.clip(F, 0, 1) * 0.92), rot(v))
+    ys, xs = np.nonzero(P[..., 3]); P = P[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    al2 = P[..., 3:4].astype(np.float32) / 255; flat = (P[..., :3] * al2 + 255 * (1 - al2)).astype(np.uint8)
+    cv2.imwrite(os.path.join(a.out, 'later_surface_papyrus.jpg'), cv2.cvtColor(flat, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    s_ = 2400 / flat.shape[1]; cv2.imwrite(os.path.join(a.out, 'later_surface_papyrus_small.jpg'), cv2.cvtColor(cv2.resize(flat, None, fx=s_, fy=s_, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    print('later surface', flat.shape, flush=True)
