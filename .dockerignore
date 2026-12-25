@@ -1,0 +1,5 @@
+provenance/
+work/
+cache/
+**/__pycache__
+reproduce/models/studio-softloss-20261023-ema.safetensors

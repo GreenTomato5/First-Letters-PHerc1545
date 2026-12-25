@@ -1,0 +1,12 @@
+{
+ "note": "Model files are downloaded into reproduce/models/ by the Docker build (or place them there yourself). Checked by SHA-256 before use.",
+ "models": {
+  "reader_v3": {"file": "reader-v3.pth", "sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+                "source": "https://huggingface.co/domenicor046/reader-v3/resolve/aee1d64bced4eb35546348f3d276b9e2a0b99c46/reader-v3.pth (original public weights; downloaded by the Docker build, not included: 138 MB)"},
+  "studio": {"file": "studio-softloss-20261023-ema.safetensors", "sha256": "96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90",
+             "source": "https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt/releases/download/studio-softloss-20261023/studio-softloss-20261023-ema.safetensors (not included: 893 MB)"}
+ },
+ "code": {"villa": "https://github.com/ScrollPrize/villa @ d63d3e9687f0c8c864b909c991ca6612d578596c (vesuvius, uv sync --extra models)",
+          "studio_inference": "reproduce/studio_hf/ = released hf/inference.py + model.py of vesuvius-studio-multiscroll-cpt-20261023",
+          "renderer": "Volume Cartographer vc_render_tifxyz (villa volume-cartographer)"}
+}

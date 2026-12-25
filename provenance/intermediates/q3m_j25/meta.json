@@ -1,0 +1,276 @@
+{
+  "date_last_modified": "20261105163524501",
+  "elapsed_time_s": 241.41706624,
+  "format": "tifxyz",
+  "max_gen": 140,
+  "scale": [
+    0.1,
+    0.1
+  ],
+  "seed": [
+    1279,
+    2730,
+    6333
+  ],
+  "source": "flatten_join.py",
+  "target_volume": "20250821151648-9.362um-1.2m-113keV-masked.zarr",
+  "type": "seg",
+  "uuid": "q3m_j25",
+  "vc_gsfs_mode": "explicit_seed",
+  "vc_gsfs_params": {
+    "cache_size": 4000000000,
+    "generations": 140,
+    "min_area_cm": 0.5,
+    "mode": "seed",
+    "normal_grid_path": "<VC3D_CACHE>/normal_grids/PHerc1545/20250821151648/L0-49dbc64c99f98b5e",
+    "step_size": 20,
+    "thread_limit": 4,
+    "voxelsize": 9.362
+  },
+  "vc_gsfs_version": "dev",
+  "vc_open_data_coordinate_space": "PHerc1545/20250821151648@L0",
+  "vc_open_data_source_coordinate_level": 0,
+  "vc_open_data_source_coordinate_scale_factor": 1,
+  "vc_open_data_source_original_resolution": 9.362,
+  "vc_open_data_source_path": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr",
+  "name": "q3m_j25",
+  "joined_from": [
+    "../../../../../../../workspace/patches/q3m_j24",
+    "../../../../../../../workspace/patches/q3c_s19"
+  ],
+  "flatten_join": {
+    "version": "flatten_join 0.1.0",
+    "params": {
+      "a": "/workspace/patches/q3m_j24",
+      "b": "/workspace/patches/q3c_s19",
+      "name": "q3m_j25",
+      "afv": "/workspace/afv/PHerc1545_afv_v2.afv",
+      "dens": 1,
+      "glue_normal": 7.0,
+      "glue_lateral": 6.0,
+      "overlap_drop": 30.0,
+      "glue_w": 50.0,
+      "fiber_w": 2.0,
+      "on_sheet": 5.0,
+      "min_run": 40.0,
+      "ambig_deg": 30.0,
+      "outer": 2,
+      "arap_iters": 15,
+      "out_scale": 0.1,
+      "depth_match": 1,
+      "depth_match_max": 12.0,
+      "depth_match_fade": 200.0,
+      "rot90": 0,
+      "trim_b": 1,
+      "freeze_a": 400.0
+    },
+    "iterations": [
+      {
+        "outer": 0,
+        "runs_h": 186,
+        "runs_v": 261,
+        "runs_skipped": 5,
+        "res_h_median": 0.10017435961208321,
+        "res_v_median": 0.11210725906698826,
+        "stretch_p5": 0.8801492596083557,
+        "stretch_p95": 1.127736952591996,
+        "area_p5": 0.8953913205921917,
+        "area_p95": 1.0898303346398457,
+        "flipped": 0
+      },
+      {
+        "outer": 1,
+        "runs_h": 183,
+        "runs_v": 260,
+        "runs_skipped": 5,
+        "res_h_median": 0.09841014706671558,
+        "res_v_median": 0.11173993343049915,
+        "stretch_p5": 0.8808570215573973,
+        "stretch_p95": 1.1275277063087765,
+        "area_p5": 0.8958542562727417,
+        "area_p95": 1.0893780438874991,
+        "flipped": 0
+      }
+    ],
+    "glue_points": 533,
+    "depth_match": {
+      "samples": 525,
+      "offset_median": 3.987593240301181,
+      "offset_p10": -4.417481832616112,
+      "offset_p90": 9.394358800756514,
+      "max_shift": 9.582366855644649
+    },
+    "b_dropped_overlap": 533,
+    "runtime_s": 56.8
+  },
+  "original_name": "zob1_thingy23_fj_v2",
+  "joined_from_original_names": [
+    "zob_batch/zob1_redo_flatboi",
+    "thingy_batch/thingy23_redo_flatboi"
+  ],
+  "row3fit": {
+    "method": "row-3 band moved along the surface normal (+n = increasing render layer) to the depth of strongest ink per 300 px block (windows of fine-tune 2 + plain-loss control); smoothed; tapered outside the band",
+    "band_reading_y": [
+      3250,
+      3530
+    ],
+    "band_reading_x": [
+      1100,
+      4300
+    ],
+    "block_x": [
+      1100,
+      1250,
+      1400,
+      1550,
+      1700,
+      1850,
+      2000,
+      2150,
+      2300,
+      2450,
+      2600,
+      2750,
+      2900,
+      3050,
+      3200,
+      3350,
+      3500,
+      3650,
+      3800,
+      3950
+    ],
+    "best_start": [
+      13.0,
+      15.0,
+      2.0,
+      2.0,
+      0.0,
+      15.0,
+      0.0,
+      4.0,
+      7.0,
+      2.0,
+      15.0,
+      13.0,
+      13.0,
+      4.0,
+      0.0,
+      8.0,
+      8.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "offset_vox": [
+      3.7,
+      1.5,
+      -1.1,
+      -0.7,
+      -3.7,
+      -3.3,
+      -2.3,
+      -1.9,
+      -1.9,
+      0.7,
+      2.5,
+      1.9,
+      1.5,
+      0.1,
+      -0.9,
+      -3.5,
+      -4.3,
+      -4.3,
+      -5.9,
+      -7.5
+    ],
+    "source": "PHerc1545_joined_text_surface_01"
+  },
+  "cut": "user-chosen: bottom-left blob, left halves of the topmost and upper-leftmost blobs",
+  "depthfit": {
+    "src": "/workspace/patches/main_plus_r2_19",
+    "ink": "/workspace/exp19/pl2",
+    "windows": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      11.0,
+      13.0
+    ],
+    "sign": 1.0,
+    "delta_median": -1.7327234703327195,
+    "delta_p5": -6.0454710638360165,
+    "delta_p95": 3.4055028181190288
+  },
+  "holefill": {
+    "src": "patches/main_plus_r2_19_dfitp",
+    "close": 9,
+    "filled_cells": 5182,
+    "iters": 552
+  },
+  "poly_cut": {
+    "src": "patches/main_plus_r2_19_dfitp_filled",
+    "polygon_col_row": [
+      [
+        189,
+        318
+      ],
+      [
+        45,
+        318
+      ],
+      [
+        45,
+        -5
+      ],
+      [
+        165,
+        -5
+      ],
+      [
+        209,
+        34
+      ],
+      [
+        229,
+        79
+      ],
+      [
+        212,
+        149
+      ],
+      [
+        202,
+        248
+      ]
+    ]
+  },
+  "user_mask": {
+    "src": "<VC3D_CACHE>/open_data/segments/PHerc1545/patches/n2_j4",
+    "mask": "<WORKDIR>/mask_painter/seg/n2_j4/masks/mask_latest.png"
+  },
+  "user_mask_carried": {
+    "src": "ems_j9 mask (user, unapplied earlier)",
+    "cut_cells": 2023
+  },
+  "bbox": [
+    [
+      1156.5655517578125,
+      1089.727783203125,
+      5005.09521484375
+    ],
+    [
+      5291.287109375,
+      4395.16552734375,
+      11456.2509765625
+    ]
+  ],
+  "area_vx2": 29749000.0,
+  "area_cm2": 26.074119119560006
+}

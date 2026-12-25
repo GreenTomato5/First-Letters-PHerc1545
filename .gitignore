@@ -1,0 +1,10 @@
+# reproduction outputs and caches (docker run -v $PWD/work:/work -v $PWD/cache:/cache)
+work/
+cache/
+# model weights are downloaded by the Docker build (SHA-256 in reproduce/models.json)
+reproduce/models/
+*.pth
+*.safetensors
+# python
+__pycache__/
+*.pyc

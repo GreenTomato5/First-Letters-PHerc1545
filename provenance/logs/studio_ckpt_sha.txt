@@ -1,0 +1,2 @@
+96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90  /workspace/ckpt/studio/studio-softloss-20261023-ema.safetensors
+DL_DONE

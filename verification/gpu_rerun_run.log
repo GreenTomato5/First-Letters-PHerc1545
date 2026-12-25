@@ -1,0 +1,296 @@
+RUN_START 02:08:37
+render extracted 02:08:38
+NVIDIA GeForce RTX 4090, 595.99.02
+models ok
+render /repro/render36.zarr
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+[2026-12-25 02:08:51,411] INFO Loaded model weights from /repro/reproduce/models/reader-v3.pth (missing_keys=0 unexpected_keys=0)
+Using CUDA device
+[2026-12-25 02:08:54,043] INFO Selected source layer indices=[22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6]
+[2026-12-25 02:08:54,044] INFO Input level=0 shape=(depth=36, height=8940, width=8000) chunks=(128, 128) patch=384 stride=192 requested_overlap=0.500 blend_mode=hann tta_mirror=False
+[2026-12-25 02:08:54,044] INFO No mask supplied; using the entire Zarr
+[2026-12-25 02:08:54,102] INFO Using occupancy scan level=3 shape=(1118, 1000) scale=(8, 8) nonempty_coverage=39.094%
+[2026-12-25 02:08:54,108] INFO Selected 1080 patches for inference
+reader-v3 window 6
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+[2026-12-25 02:09:51,108] INFO Loaded model weights from /repro/reproduce/models/reader-v3.pth (missing_keys=0 unexpected_keys=0)
+Using CUDA device
+[2026-12-25 02:09:52,027] INFO Selected source layer indices=[23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7]
+[2026-12-25 02:09:52,027] INFO Input level=0 shape=(depth=36, height=8940, width=8000) chunks=(128, 128) patch=384 stride=192 requested_overlap=0.500 blend_mode=hann tta_mirror=False
+[2026-12-25 02:09:52,028] INFO No mask supplied; using the entire Zarr
+[2026-12-25 02:09:52,081] INFO Using occupancy scan level=3 shape=(1118, 1000) scale=(8, 8) nonempty_coverage=39.094%
+[2026-12-25 02:09:52,087] INFO Selected 1080 patches for inference
+reader-v3 window 7
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+[2026-12-25 02:10:27,405] INFO Loaded model weights from /repro/reproduce/models/reader-v3.pth (missing_keys=0 unexpected_keys=0)
+Using CUDA device
+[2026-12-25 02:10:28,239] INFO Selected source layer indices=[24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8]
+[2026-12-25 02:10:28,239] INFO Input level=0 shape=(depth=36, height=8940, width=8000) chunks=(128, 128) patch=384 stride=192 requested_overlap=0.500 blend_mode=hann tta_mirror=False
+[2026-12-25 02:10:28,239] INFO No mask supplied; using the entire Zarr
+[2026-12-25 02:10:28,305] INFO Using occupancy scan level=3 shape=(1118, 1000) scale=(8, 8) nonempty_coverage=39.094%
+[2026-12-25 02:10:28,311] INFO Selected 1080 patches for inference
+reader-v3 window 8
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+[2026-12-25 02:11:04,292] INFO Loaded model weights from /repro/reproduce/models/reader-v3.pth (missing_keys=0 unexpected_keys=0)
+Using CUDA device
+[2026-12-25 02:11:05,105] INFO Selected source layer indices=[25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9]
+[2026-12-25 02:11:05,105] INFO Input level=0 shape=(depth=36, height=8940, width=8000) chunks=(128, 128) patch=384 stride=192 requested_overlap=0.500 blend_mode=hann tta_mirror=False
+[2026-12-25 02:11:05,105] INFO No mask supplied; using the entire Zarr
+[2026-12-25 02:11:05,155] INFO Using occupancy scan level=3 shape=(1118, 1000) scale=(8, 8) nonempty_coverage=39.094%
+[2026-12-25 02:11:05,161] INFO Selected 1080 patches for inference
+reader-v3 window 9
+studio t 24
+studio t 26
+SUBMISSION_IMAGES_DONE 8940 8000
+PHerc1545_text_surface_02.png                 max diff 6 / 255, differing pixels 0.359 %
+supplemental/01_ink_mean_v3_studio_1cm.png    max diff 4 / 255, differing pixels 0.660 %
+supplemental/02_reader-v3_mean_w6-9_1cm.png   max diff 6 / 255, differing pixels 0.567 %
+supplemental/02b_studio_mean_t24-26_1cm.png   max diff 6 / 255, differing pixels 0.846 %
+supplemental/04_CT_max8-18_1cm.png            identical
+supplemental/04b_CT_mean6-22_1cm.png          identical
+supplemental/ink_mean_v3_studio.tif           max diff 4 / 255, differing pixels 0.660 %
+RUN_DONE 02:18:43 exit 0
