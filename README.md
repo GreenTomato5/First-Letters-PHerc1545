@@ -7,8 +7,8 @@
 ## Ink predictions
 
 Ink detection used two released models without finetuning
-- [Studio](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt) soft-loss release `studio-softloss-20261023` (EMA weights), two depth placements;
-- [reader-v3](https://huggingface.co/domenicor046/reader-v3), original weights, windows 6–9.
+- [Studio](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt) at 2 depth placements;
+- [reader-v3](https://huggingface.co/domenicor046/reader-v3) at 5 depth placements.
 
 Each model's maps are normalised and averaged, then the two models are averaged.
 
@@ -30,9 +30,9 @@ A later refinement of the same sheet brought out a full line, read by Nicola Bod
 
 | Path | |
 |---|---|
-| `submission/` | the submission as shipped: image, mesh (tifxyz), supplemental images, original README |
+| `submission/` | the original submission: image, mesh (tifxyz), supplemental images, original README |
 | `images/` | the renders in this README |
-| `reading/` | later surface, ink and CT crops, reading and parallels |
+| `reading/` | our later surface, ink and CT crops, reading and parallels |
 | `reproduce/` | `reproduce.py` (mesh → render → ink → images → check), `build_submission.py` (image recipe), models + checksums, Studio inference code |
 | `docker/` | the reproduction image |
 | `provenance/` | how the mesh was made: scripts, saved mesh stages, logs ([`MESH_PROVENANCE.md`](provenance/MESH_PROVENANCE.md)) |
